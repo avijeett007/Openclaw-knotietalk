@@ -1,17 +1,25 @@
-# KnotieTalk — Whitelabel Relay Channel for OpenClaw
+# KnotieTalk — Whitelabel AI Channel for OpenClaw
 
-**A native OpenClaw channel plugin by [Knotie AI](https://knotie.ai) that lets agencies serve AI agents to business clients via whitelabel browser and voice interfaces.**
+**A native OpenClaw channel plugin by [Knotie AI](https://knotie.ai) that lets agencies deliver AI agents to business clients through whitelabel browser and voice interfaces.**
 
-## About Knotie
+---
 
-**Knotie enables agencies to sell AI agents — voice, chat, and now OpenClaw — to business users as a whitelabel service.** Each client gets their own isolated tenant, branding, and agent — all managed through a single relay server you control.
+## What is KnotieTalk?
+
+KnotieTalk is an open-source channel plugin that connects [OpenClaw](https://github.com/nicepkg/openclaw) AI agents to end users via a multi-tenant relay server. It works just like the built-in Telegram, WhatsApp, and DingTalk channels — but gives you full control over the client experience.
+
+Each of your business clients gets their own isolated tenant with custom branding, while you manage everything through a single relay server.
+
+### Built by [Knotie AI](https://knotie.ai)
+
+[Knotie](https://knotie.ai) is a whitelabel AI platform that enables agencies to sell AI agents — voice, chat, and OpenClaw-powered — to business users as a managed service. KnotieTalk is one building block of that ecosystem, open-sourced for the OpenClaw community.
 
 ---
 
 ## Architecture
 
 ```
-Your Client's Browser (test-chat.html or custom UI)
+Client Browser / Voice UI
          |
          |  wss://relay.yourdomain.com/chat
          v
@@ -23,18 +31,17 @@ Your Client's Browser (test-chat.html or custom UI)
          |  wss://relay.yourdomain.com/bot
          v
 +-----------------------------------+
-|   KnotieTalk Channel Plugin       |  <-- runs inside OpenClaw as a channel
-|   (like Telegram or WhatsApp)     |
+|   KnotieTalk Channel Plugin       |  <-- runs inside OpenClaw as a native channel
 +-----------------------------------+
          |
-         |  Plugin Runtime API (no WS needed)
+         |  Plugin Runtime API
          v
 +-----------------------------------+
 |   OpenClaw AI Agent               |
 +-----------------------------------+
 ```
 
-Unlike the earlier relay plugin approach that tried to connect to the gateway via WebSocket, this plugin registers as a **native channel** (like Telegram, WhatsApp, DingTalk). It uses `api.registerChannel()` and the plugin runtime API for message dispatch — no gateway WebSocket handshake needed.
+KnotieTalk registers as a **native channel** via `api.registerChannel()` and uses the plugin runtime API for message dispatch — the same pattern used by Telegram, WhatsApp, and DingTalk plugins.
 
 ---
 
@@ -127,21 +134,9 @@ curl -X POST https://relay.yourdomain.com/admin/tenants \
 
 ---
 
-## Test Chat UI
+## WebSocket Protocol
 
-A standalone HTML chat client is included at `test-chat.html`. Open it in a browser:
-
-1. Enter the relay server URL: `ws://localhost:8080/chat` (or `wss://...` for production)
-2. Enter the Tenant ID from the relay admin API
-3. Enter the Chat API Key
-4. Click **Connect**
-5. Type a message and press Enter
-
-The chat UI connects directly to the relay server's `/chat` WebSocket endpoint. The relay routes messages to the KnotieTalk plugin (connected on `/bot`), which dispatches them to the AI agent.
-
-### For production
-
-Replace `test-chat.html` with your own branded chat widget. The WebSocket protocol is simple:
+For building your own branded chat widget, the WebSocket protocol is straightforward:
 
 **Connect:** `wss://relay.yourdomain.com/chat?tenantId=<id>&key=<chatApiKey>`
 
@@ -156,31 +151,33 @@ Replace `test-chat.html` with your own branded chat widget. The WebSocket protoc
 
 ---
 
-## How It Works (vs. the old relay plugin approach)
-
-| Aspect | Old (openclaw-relay-plugin) | New (knotietalk) |
-|--------|---------------------------|-------------------|
-| Plugin type | Service plugin | **Channel plugin** |
-| Gateway comms | WebSocket to `ws://127.0.0.1:18789` | **Plugin Runtime API** (in-process) |
-| Handshake | Ed25519 device auth (failed) | **None needed** (channel API) |
-| Message dispatch | `chat.send` gateway method | `dispatchReplyWithBufferedBlockDispatcher()` |
-| Response handling | Gateway `chat` events | Outbound `sendText` handler |
-
-The channel plugin pattern is how Telegram, WhatsApp, and DingTalk plugins work. The plugin runtime handles all gateway communication internally.
-
----
-
-## Future Roadmap
+## Roadmap
 
 - [ ] **Media support** — images, audio, video via relay
 - [ ] **Webhook API** — REST endpoint for n8n, Twilio, etc.
 - [ ] **Twilio WhatsApp** — bridge Twilio WhatsApp messages through the relay
 - [ ] **Session persistence** — resume conversations across reconnects
-- [ ] **Streaming chunks** — stream partial responses to the browser (currently sends final block)
+- [ ] **Streaming chunks** — stream partial responses to the browser
 - [ ] **Multi-account** — multiple relay tenants per OpenClaw instance
+
+---
+
+## Contributing
+
+Contributions are welcome! Whether it's bug reports, feature requests, or pull requests — the OpenClaw community benefits from your input.
+
+1. Fork the repo
+2. Create a feature branch
+3. Submit a pull request
 
 ---
 
 ## License
 
-MIT - [Knotie AI](https://knotie.ai)
+MIT — [Knotie AI](https://knotie.ai)
+
+---
+
+<p align="center">
+  Built with ❤️ by <a href="https://knotie.ai">Knotie AI</a> for the OpenClaw community
+</p>
