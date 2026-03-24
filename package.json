@@ -1,0 +1,43 @@
+{
+  "name": "knotietalk",
+  "version": "1.0.0",
+  "description": "Knotie whitelabel relay channel plugin for OpenClaw — enables browser/voice clients to chat with AI agents via a multi-tenant relay server",
+  "main": "index.ts",
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./index.ts"],
+    "channel": {
+      "id": "knotietalk",
+      "label": "KnotieTalk",
+      "selectionLabel": "KnotieTalk (Relay)",
+      "docsPath": "/channels/knotietalk",
+      "docsLabel": "knotietalk",
+      "blurb": "Whitelabel relay channel by Knotie AI — connect browser and voice clients to your OpenClaw agent.",
+      "order": 90,
+      "quickstartAllowFrom": true
+    }
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.13"
+  },
+  "dependencies": {
+    "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "knotie",
+    "relay",
+    "whitelabel",
+    "channel",
+    "chat",
+    "voice"
+  ],
+  "author": "Knotie AI <hello@knotie.ai> (https://knotie.ai)",
+  "homepage": "https://knotie.ai",
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "knotietalk",
+  "channels": ["knotietalk"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
