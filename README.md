@@ -105,11 +105,17 @@ All config goes under `channels.knotietalk` in your OpenClaw settings:
 
 ---
 
-## Setting Up the Relay Server
+## Relay Server
 
-See [`relay-server/`](../relay-server/) for the multi-tenant relay server, or [`config-examples/SETUP.md`](../config-examples/SETUP.md) for the full deployment guide.
+### Option A: Use Knotie (Managed)
 
-### Quick setup
+If you're a [Knotie](https://knotie.ai) user, the relay server is **hosted and managed by Knotie** — no infrastructure to set up. You'll receive your `relayUrl` and `relayToken` from your Knotie dashboard and can start using KnotieTalk immediately.
+
+### Option B: Self-Host
+
+You can also run your own relay server. The relay server source code is available at [**knotie-relay-server**](https://github.com/avijeett007/knotie-relay-server) *(coming soon)*.
+
+#### Quick setup
 
 ```bash
 cd relay-server
@@ -118,7 +124,7 @@ cp .env.example .env   # set PORT and ADMIN_KEY
 node server.js
 ```
 
-### Create a tenant
+#### Create a tenant
 
 ```bash
 curl -X POST https://relay.yourdomain.com/admin/tenants \
